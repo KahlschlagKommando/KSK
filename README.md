@@ -1,4 +1,4 @@
-# Kahlschlag Kommando 1.2
+# Kahlschlag Kommando 1.3
 
 ## Installation
 1. Neues privates oder öffentliches GitHub-Repository `KSK` erstellen. GitHub Pages benötigt je nach Tarif ein öffentliches Repository. Keine privaten Daten oder geheimen Schlüssel hochladen.
@@ -41,3 +41,9 @@ values ('ECHTE-UUID','Max','First Three','Präsident',true);
 - Ein Rang und ein Amt pro Mitglied. Adminrechte sind hiervon getrennt.
 - E-Mail-Bestätigung muss in Supabase aktiv bleiben. Für zuverlässige Zustellung an externe Nutzer ist ein eigener SMTP-Dienst erforderlich; den Site URL und Redirect URL auf die GitHub-Pages-Adresse konfigurieren.
 - Private Trainingsdaten werden weiterhin nur lokal bzw. bei manueller Cloud-Sicherung gespeichert.
+
+## Abzeichen-Bibliothek
+- `badges.html`: öffentliche Übersicht mit einzelnen PNG-Downloads.
+- `badge-catalog.js`: Zuordnung der 10 Standardabzeichen zu Namen der vorhandenen Ränge und Ämter.
+- `badges/ranks/` und `badges/offices/`: einzelne Bilder, 512 × 512, transparenter Außenbereich.
+- Die zugewiesenen Standardabzeichen erscheinen automatisch unter Konto; zusätzliche neue Ränge und Ämter benötigen einen Eintrag im Katalog und eine Bilddatei. Datenbank und persönliche Konten bleiben unverändert.
