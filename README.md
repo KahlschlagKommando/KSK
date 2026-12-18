@@ -1,4 +1,4 @@
-# Kahlschlag Kommando 1.3
+# Kahlschlag Kommando 1.4
 
 ## Installation
 1. Neues privates oder öffentliches GitHub-Repository `KSK` erstellen. GitHub Pages benötigt je nach Tarif ein öffentliches Repository. Keine privaten Daten oder geheimen Schlüssel hochladen.
@@ -33,7 +33,7 @@ values ('ECHTE-UUID','Max','First Three','Präsident',true);
 - Plan teilen, mit zweitem Konto übernehmen; Beitrag löschen; Cloud-Backup auf zweitem Gerät laden.
 
 ## Umfang und Grenzen
-33 Startübungen (siehe app.js), eigene Übungen, Muskel-/Gerätefilter, Pläne, Satztracking, Pausentimer, einfacher Progressionsvorschlag (+2,5 kg bei erfüllten Wiederholungen), Körperdaten, lokale Speicherung, manuelle Cloud-Sicherung, Gruppenbeiträge und Planfreigabe, Admin-Freischaltung. Partnername wird dokumentiert, aber kein separater Satztracker je Partner. Challenges, Rekorde, Auszeichnungen und Verabredungen sind Beitragstypen, keine automatischen Ranglisten, Teilnahmeverwaltung oder Achievement-Engine. Bewegungsdemo ist generisch, nicht als Ausführungsanleitung geeignet. Supplement-Erinnerungen funktionieren nur bei geöffneter App; keine Push-Nachrichten. Kein automatischer Cloud-Sync, Anmeldung für die laufende Browser-Sitzung, keine garantierte Hintergrund-Audiofunktion. Offline-Cache enthält nur App-Dateien. Keine Live-Tests mit Supabase oder iOS/Android durchgeführt. Vor produktiver Nutzung Zugriffsrechte und Datenschutz prüfen. Keine echten personenbezogenen Daten in GitHub ablegen.
+Erweiterte Startbibliothek (siehe app.js und fitness-ui.js), eigene Übungen, Muskel-/Gerätefilter, Pläne, Satztracking, Pausentimer, einfacher Progressionsvorschlag (+2,5 kg bei erfüllten Wiederholungen), Körperdaten, lokale Speicherung, manuelle Cloud-Sicherung, Gruppenbeiträge und Planfreigabe, Admin-Freischaltung. Partnername wird dokumentiert, aber kein separater Satztracker je Partner. Challenges, Rekorde, Auszeichnungen und Verabredungen sind Beitragstypen, keine automatischen Ranglisten, Teilnahmeverwaltung oder Achievement-Engine. Bewegungsdemo ist generisch, nicht als Ausführungsanleitung geeignet. Supplement-Erinnerungen funktionieren nur bei geöffneter App; keine Push-Nachrichten. Kein automatischer Cloud-Sync, Anmeldung für die laufende Browser-Sitzung, keine garantierte Hintergrund-Audiofunktion. Offline-Cache enthält nur App-Dateien. Keine Live-Tests mit Supabase oder iOS/Android durchgeführt. Vor produktiver Nutzung Zugriffsrechte und Datenschutz prüfen. Keine echten personenbezogenen Daten in GitHub ablegen.
 
 ## KSK-Raum und Berechtigungen
 - Die letzten 100 Chatnachrichten werden bei geöffneter Chatansicht ca. alle 5 Sekunden geladen. Keine Push-Nachrichten.
@@ -47,3 +47,14 @@ values ('ECHTE-UUID','Max','First Three','Präsident',true);
 - `badge-catalog.js`: Zuordnung der 10 Standardabzeichen zu Namen der vorhandenen Ränge und Ämter.
 - `badges/ranks/` und `badges/offices/`: einzelne Bilder, 512 × 512, transparenter Außenbereich.
 - Die zugewiesenen Standardabzeichen erscheinen automatisch unter Konto; zusätzliche neue Ränge und Ämter benötigen einen Eintrag im Katalog und eine Bilddatei. Datenbank und persönliche Konten bleiben unverändert.
+
+
+## KSK 1.4 – Trainingsstudio (Entwicklungsstand)
+- Workouts: Trainingstage mit Muskelgruppen, geschätzter Dauer und letztem Training. Über „Übungsübersicht“ lassen sich Sätze und Wiederholungen anzeigen. Tage und Übungen können umsortiert werden.
+- Übungen: eigens erstellte schematische Körperkarte, Auswahl über Vorder-/Rückseite oder Muskelgruppenliste. Filter nach Haupt-/Nebenmuskel (für hinterlegte Übungen), Geräten und Namen; zusätzliche Übungen einschließlich Unterarmen und Waden.
+- Planeditor: Suchfeld und Muskel-/Gerätefilter direkt bei der Übungsauswahl. Bestehende Pläne behalten beim Bearbeiten ihre Position.
+- Aktives Training: Satzfortschritt und verstrichene Dauer. Neue Workouts erfassen Start- und Abschlusszeit; alte Einträge bleiben unverändert. Die Dauer enthält auch Pausen.
+- Statistik: rollierende letzte sieben Tage (Volumen = Summe der abgeschlossenen Sätze × jeweilige Wiederholungen × Gewicht), Monatskalender mit Tagesdetails und höchstes protokolliertes Gewicht je Übung. Für alte Einträge ohne Dauer wird keine Dauer geraten.
+- Lokaler Speicher, Backup-Format, Supabase-Konfiguration, Konten, Chat, Abzeichen und Erinnerungssystem bleiben bestehen. Keine SQL-Migration nötig. Keine automatische Cloud-Synchronisation hinzugefügt.
+- Die Körperkarte ist eine Orientierung, kein medizinisch exaktes Anatomiemodell. Übungsspezifische Fotos oder Animationen sind noch nicht enthalten; die bisherige generische Bewegungsskizze ist keine Ausführungsanleitung. Cardio erfasst weiterhin nur das bestehende Satzschema, keine Distanz oder Pace.
+- Lokale Tests in VS Code: mit installiertem Node.js im Terminal `node --test tests/studio.test.cjs` ausführen. Diese Tests prüfen die Filter, die erzeugte Oberfläche, Planbearbeitung/Reihenfolge, Trainingsabschluss, Volumen, Kalender und alte Einträge mit einem DOM-Testmodell. Ein echter Browser- und Mobilgerätetest ist vor der Freigabe zusätzlich erforderlich.
