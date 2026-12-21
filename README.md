@@ -1,4 +1,4 @@
-# Kahlschlag Kommando 1.4
+# Kahlschlag Kommando 1.5.0
 
 ## Installation
 1. Neues privates oder öffentliches GitHub-Repository `KSK` erstellen. GitHub Pages benötigt je nach Tarif ein öffentliches Repository. Keine privaten Daten oder geheimen Schlüssel hochladen.
@@ -21,7 +21,7 @@ insert into public.members(user_id,name,rank,office,admin)
 values ('ECHTE-UUID','Max','First Three','Präsident',true);
 ```
 
-8. Weitere Nutzer registrieren sich selbst und bestätigen ihre E-Mail. Im KSK-Raum können alle bestätigten angemeldeten Nutzer chatten. Unter KSK sieht der Admin die registrierten Profile und weist Rang und Amt zu. Die bisherigen Gruppenfeed-Rechte erfordern weiterhin eine Freischaltung. Ränge und Ämter können mit einer Aufgabe hinzugefügt oder geändert werden.
+8. Weitere Nutzer registrieren sich selbst und bestätigen ihre E-Mail. Der KSK-Raum ist auf freigeschaltete Mitglieder beschränkt. Unter KSK sieht der Admin die registrierten Profile und weist Rang und mehrere Ämter zu. Die bisherigen Gruppenfeed-Rechte erfordern weiterhin eine Freischaltung. Ränge und Ämter können mit einer Aufgabe hinzugefügt oder geändert werden.
 9. Cloud sichern/laden unter Setup ist MANUELL. Beim Laden wird der lokale Stand nach Bestätigung überschrieben. Lokale Gastdaten sind getrennt von Kontodaten; bei Bedarf als Gast exportieren und nach Anmeldung importieren.
 
 ## Abnahmetest
@@ -58,3 +58,12 @@ Erweiterte Startbibliothek (siehe app.js und fitness-ui.js), eigene Übungen, Mu
 - Lokaler Speicher, Backup-Format, Supabase-Konfiguration, Konten, Chat, Abzeichen und Erinnerungssystem bleiben bestehen. Keine SQL-Migration nötig. Keine automatische Cloud-Synchronisation hinzugefügt.
 - Die Körperkarte ist eine Orientierung, kein medizinisch exaktes Anatomiemodell. Übungsspezifische Fotos oder Animationen sind noch nicht enthalten; die bisherige generische Bewegungsskizze ist keine Ausführungsanleitung. Cardio erfasst weiterhin nur das bestehende Satzschema, keine Distanz oder Pace.
 - Lokale Tests in VS Code: mit installiertem Node.js im Terminal `node --test tests/studio.test.cjs` ausführen. Diese Tests prüfen die Filter, die erzeugte Oberfläche, Planbearbeitung/Reihenfolge, Trainingsabschluss, Volumen, Kalender und alte Einträge mit einem DOM-Testmodell. Ein echter Browser- und Mobilgerätetest ist vor der Freigabe zusätzlich erforderlich.
+
+
+## Version 1.5.0
+- Responsives schwarz-goldenes Dashboard und untere Navigation.
+- Schnellerfassung ohne Trainingsplan, lokale Trainingshistorie und sechs persönliche Trainingsabzeichen.
+- Profil mit Name, Rang, mehreren Ämtern und Freischaltungsstatus; Administrator weist Ämter zu.
+- Chat ausschließlich für freigeschaltete Mitglieder (RLS). Freischaltung unter Kommando-Zentrale.
+- Bestehende Trainingspläne und lokale Daten bleiben erhalten; Cloud-Sicherung bleibt manuell.
+- Bei einer neuen Supabase-Installation nach den bisherigen SQL-Dateien auch supabase-ksk-v1.5.sql einmal ausführen. Für dieses Projekt ist die Änderung bereits angewendet.

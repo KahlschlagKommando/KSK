@@ -127,3 +127,45 @@ body.light{--studio-border:#00000020;--studio-zone:#a8a8b2;--studio-zone-edge:#e
 .studio-exercise button{font-size:12px;padding:7px 10px;margin-top:8px}
 .studio-exercise .demo-slot:empty{display:none}
 header div{min-width:0;overflow-wrap:anywhere}
+
+
+/* KSK 1.5: mobile Dashboard, Profil, feste Navigation */
+:root{--accent:#d4af37;--bg:#101012;--panel:#1b1b1e;--fg:#f4f3ef;--muted:#a9a9ae}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+header{padding-top:18px;border-bottom:1px solid #ffffff0f}
+header img{border-radius:12px}
+header b{font-size:13px;font-weight:850;letter-spacing:1.2px;color:var(--accent)}
+header small{font-size:11px;margin-top:3px}
+main{max-width:850px;padding-bottom:24px}
+#nav{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:none;display:flex;justify-content:center;align-items:stretch;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid #6f5c2c;z-index:20;overflow:visible}
+#nav button{max-width:160px;flex:1;min-width:0;border:0;border-radius:10px;background:transparent;color:var(--muted);padding:7px 3px;white-space:normal;font-size:12px;line-height:1.25;display:grid;place-items:center;gap:3px}
+#nav button span{font-size:22px;line-height:1}
+#nav button.active{background:#d4af3720;color:var(--accent)}
+button.primary,button.active{background:var(--accent);color:#171717;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dashboard-hero{background:linear-gradient(145deg,#282317,#1b1b1e 74%);border:1px solid #8a743a;padding:25px 20px}
+.dashboard-hero h1{font-size:clamp(28px,6vw,46px);margin:10px 0 0;letter-spacing:-.8px;color:#f4f3ef}
+.dashboard-hero>p{color:#ccc;margin:8px 0 20px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-tile{min-width:0;text-align:left;min-height:110px;padding:14px;position:relative;background:var(--panel);border:1px solid #746332;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.dashboard-tile b{font-size:17px;line-height:1.2;padding-right:10px;overflow-wrap:anywhere}
+.dashboard-tile span{position:absolute;right:11px;bottom:10px;font-size:24px;color:var(--accent)}
+.dashboard-stats{margin:12px 0 18px}
+.profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile-stats>div{background:var(--panel);padding:14px;border:1px solid #545043;border-radius:10px;overflow-wrap:anywhere}
+.profile-stats strong{display:block;color:var(--accent);font-size:21px;margin-bottom:4px}
+.profile-hero{display:flex;gap:16px;align-items:center;overflow-wrap:anywhere;border:1px solid #746332}
+.profile-avatar{width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#151515;font-size:25px;font-weight:800}
+.profile-hero h2,.profile-hero p{margin:0 0 8px}
+.status-tag{display:inline-block;background:#8a71322a;border:1px solid #8a7132;padding:6px 9px;border-radius:7px;font-size:12px;color:var(--fg)}
+.status-tag.approved{border-color:#4b815b;background:#4b815b26}
+.office-options{border:1px solid #666;border-radius:8px;margin:12px 0;padding:10px}
+.office-options label{display:flex;align-items:center;gap:8px;margin:7px 0}
+.achievement-medal{width:68px;height:68px;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:37px;color:#d4af37;background:#9c80382b}
+.achievement.bronze .achievement-medal{color:#cd7f32}.achievement.silver .achievement-medal{color:#c0c0c0}
+.achievement.locked .achievement-medal{filter:grayscale(1);opacity:.5}
+.achievement progress{width:100%;height:8px;accent-color:var(--accent)}
+.achievement.earned{border-color:var(--accent)}
+#timer{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom));left:0;right:0;z-index:22;max-width:850px;margin:auto}
+@media(min-width:650px){.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dashboard-tile{min-height:125px}}
+@media(max-width:350px){.dashboard-tile b{font-size:14px}.profile-avatar{width:50px;height:50px;font-size:19px}}
