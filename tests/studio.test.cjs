@@ -14,7 +14,7 @@ function fixture(){
   };
   const doc={querySelector:node,querySelectorAll:()=>[],documentElement:node('root'),body:node('body'),addEventListener:(event,fn)=>{(listeners[event]||=[]).push(fn)}};
   const context=vm.createContext({document:doc,window:{KSK_CONFIG:{url:'',anonKey:''}},navigator:{},localStorage:{getItem:k=>dataStore.get(k),setItem:(k,v)=>dataStore.set(k,v)},sessionStorage:{getItem:()=>null},crypto,structuredClone,setInterval:()=>0,setTimeout:()=>0,console,alert:m=>alerts.push(m),confirm:()=>true,FormData:class{constructor(form){this.fields=form.fields||{}}get(k){return this.fields[k]??null}*[Symbol.iterator](){yield* Object.entries(this.fields)}}});
-  for(const name of ['fitness-ui.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',name),'utf8'),context,{filename:name});
+  for(const name of ['fitness-ui.js','room.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',name),'utf8'),context,{filename:name});
   const run=code=>vm.runInContext(code,context);
   const click=async action=>listeners.click[0]({preventDefault(){},target:{closest:()=>({dataset:{action}})}});
   const submit=async (form,fields)=>listeners.submit[0]({preventDefault(){},target:{dataset:{form},fields}});
